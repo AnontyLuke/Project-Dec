@@ -1,0 +1,140 @@
+/* Cake, candles, knife, feeding scene */
+.screen-cake {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  gap: 8px;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 280px;
+  max-width: 440px;
+}
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.actions { display: flex; flex-direction: column; gap: 10px; align-items: center; min-height: 0; }
+.screen-cake .bubble { flex: 0 0 auto; }
+
+/* mic level bar (shown while listening) */
+.mic-meter { width: min(240px, 70vw); height: 10px; border-radius: 999px; background: #fff; border: 2px solid var(--pink); overflow: hidden; }
+.mic-meter[hidden] { display: none; }
+.mic-meter i { display: block; height: 100%; width: 0; background: var(--pink-d); transition: width .08s linear; }
+
+/* top-down view toggle (sits over the corner of the stage) */
+.stage .view-toggle { position: absolute; top: 4px; right: 4px; z-index: 5; min-height: 40px; padding: 6px 14px; font-size: .88rem; }
+.tv-flame { transition: opacity .35s ease; }
+
+/* flavour picker */
+.flavors { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.flavors[hidden] { display: none; }
+.flavor {
+  display: grid; justify-items: center; gap: 4px;
+  min-width: 92px; min-height: 48px;
+  padding: 8px 10px;
+  border: 2px solid var(--pink);
+  border-radius: 16px;
+  background: #fff;
+  font-weight: 800; font-size: .92rem;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+.flavor i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(90, 59, 74, .25); }
+.flavor[aria-checked="true"] { background: var(--pink-d); color: #fff; border-color: var(--pink-d); }
+
+/* plates + cake colours */
+.plate { stroke: #e3d8db; stroke-width: 2; } /* fill = url(#gPlate), set in index.html */
+.plate-in { fill: #f4eced; }
+
+/* candles */
+.candle-body { fill: #fff6e8; stroke: #e8d9c3; stroke-width: .8; }
+.candle-body.cb1 { fill: #ffeef0; }
+.candle-body.cb2 { fill: #f8efd9; }
+.candle-stripe { fill: #c8283d; opacity: .75; }
+.wick { stroke: #5a3b4a; stroke-width: 1.5; stroke-linecap: round; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .9s ease-in-out infinite alternate; transition: opacity .35s ease, transform .35s ease; }
+.flame-outer { fill: #ffc94d; }
+.flame-inner { fill: #fff3b0; }
+.candle.out .flame { opacity: 0; transform: scale(.2); animation: none; }
+.smoke { fill: #cfc6cc; opacity: 0; }
+.candle.out .smoke { animation: smoke 1.6s ease-out forwards; }
+#candles { transition: opacity .45s ease; }
+#candles.gone { opacity: 0; pointer-events: none; }
+@keyframes flicker {
+  from { transform: scale(1, 1) rotate(-3deg); }
+  to { transform: scale(.88, 1.1) rotate(3deg); }
+}
+@keyframes smoke {
+  0% { opacity: .7; transform: translateY(0) scale(.6); }
+  100% { opacity: 0; transform: translateY(-26px) scale(2.2); }
+}
+
+/* pointer blow mode */
+.stage.blow-mode, .stage.blow-mode svg { cursor: none; }
+.blow-cursor {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 55;
+  font-size: 44px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(90, 59, 74, .3));
+  will-change: transform;
+}
+/* mouth pulses open as it blows; air streams out in waves */
+.blow-cursor svg { overflow: visible; }
+.blow-lips, .blow-hole { transform-box: fill-box; transform-origin: 50% 50%; }
+.blow-lips { animation: lipsPush 0.9s ease-in-out infinite; }
+.blow-hole { animation: mouthOpen 0.9s ease-in-out infinite; }
+.blow-air { animation: airOut 0.9s ease-out infinite; transform-box: fill-box; transform-origin: 0% 50%; opacity: 0; }
+.blow-air.a2 { animation-delay: .12s; }
+.blow-air.a3 { animation-delay: .24s; }
+@keyframes mouthOpen {
+  0%, 100% { transform: scale(.3, .25); }
+  35%, 60% { transform: scale(1.1, 1.1); }
+}
+@keyframes lipsPush {
+  0%, 100% { transform: scale(1.04, .94); }
+  35%, 60% { transform: scale(.92, 1.04); }
+}
+@keyframes airOut {
+  0%, 20% { opacity: 0; transform: translateX(-8px) scaleX(.4); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(26px) scaleX(1.5); }
+}
+.puff {
+  position: fixed;
+  z-index: 54;
+  font-size: 30px;
+  pointer-events: none;
+  transform: translate(10px, -50%);
+  animation: puffOut .8s ease-out forwards;
+}
+@keyframes puffOut {
+  from { opacity: .9; transform: translate(10px, -50%) scale(.7); }
+  to { opacity: 0; transform: translate(60px, -70%) scale(1.5); }
+}
+
+/* cutting */
+.cut-guide { stroke: var(--pink-dd); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 8; animation: dash 1s linear infinite; }
+.cut-scar { stroke: #4a0710; stroke-width: 3.4; stroke-linecap: round; opacity: 0; }
+@keyframes dash { to { stroke-dashoffset: -14; } }
+#knife { cursor: grab; touch-action: none; }
+.knife-hit { fill: transparent; pointer-events: all; }
+/* the knife stays put; this soft ring just says "grab me" */
+.knife-ring { fill: none; stroke: var(--pink-dd); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ringPulse 1.8s ease-out infinite; pointer-events: none; }
+#knife.touched .knife-ring { display: none; animation: none; }
+@keyframes ringPulse { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
+.knife-blade { fill: #eef3f9; stroke: #b5c2d3; stroke-width: 2; }
+.knife-guard { fill: #b5c2d3; }
+.knife-handle { fill: var(--pink-d); }
+
+/* feeding */
+.layer-in { animation: fade .5s ease; }
+#feedSlice { cursor: grab; touch-action: none; }
+.slice-hit { fill: transparent; pointer-events: all; }
+.hint-arrow { fill: none; stroke: var(--pink-dd); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 10; animation: dash 1s linear infinite; opacity: .8; pointer-events: none; }
+
+.btn-skip { display: block; margin: 14px auto 0; min-height: 40px; padding: 6px 18px; font-size: .9rem; opacity: .9; }

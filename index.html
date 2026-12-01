@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe8ef">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A gift for you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎁%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/cake.css">
+  <link rel="stylesheet" href="css/videos.css">
+  <link rel="stylesheet" href="css/letter.css">
+  <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true"></div>
+  <noscript><p class="noscript">This gift needs JavaScript turned on 💗</p></noscript>
+
+  <main id="app">
+
+    <!-- 1. OPEN -->
+    <section class="screen screen-open" id="screen-open" aria-label="Opening screen">
+      <button type="button" class="gift-btn" id="gift-btn" data-aria="openAria">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse cx="100" cy="184" rx="70" ry="9" fill="#5a3b4a" opacity=".1"/>
+          <rect x="35" y="92" width="130" height="86" rx="10" fill="#ffb3c7"/>
+          <rect x="91" y="92" width="18" height="86" fill="#fff1b8"/>
+          <g class="gift-lid">
+            <rect x="25" y="70" width="150" height="30" rx="10" fill="#ff8fab"/>
+            <rect x="91" y="70" width="18" height="30" fill="#fff1b8"/>
+            <path d="M100 70 C70 22 30 42 80 68 Z" fill="#fff1b8"/>
+            <path d="M100 70 C130 22 170 42 120 68 Z" fill="#fff1b8"/>
+            <circle cx="100" cy="68" r="9" fill="#ffd966"/>
+          </g>
+          <path class="spark s1" d="M24 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd966"/>
+          <path class="spark s2" d="M172 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#ff8fab"/>
+        </svg>
+      </button>
+      <h1 data-text="openTitle"></h1>
+      <p class="sub" data-text="openSub"></p>
+    </section>
+
+    <!-- 2. CAKE (candles → cut → feed) -->
+    <section class="screen screen-cake" id="screen-cake" aria-label="Birthday cake" hidden>
+      <h2 id="cake-title" data-text="cakeTitle"></h2>
+      <p class="hint" id="cake-hint" aria-live="polite"></p>
+
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 360 480" role="img" aria-label="A birthday cake you can interact with">
+          <defs>
+            <clipPath id="clipAboveCake"><rect x="0" y="0" width="360" height="256"/></clipPath>
+            <clipPath id="clipMain"><path id="clipMainP" d="M60 226 H300 V356 H60 Z"/></clipPath>
+            <clipPath id="clipSlice"><path id="clipSliceP" d=""/></clipPath>
+            <clipPath id="clipAvatar"><circle cx="180" cy="140" r="90"/></clipPath>
+            <linearGradient id="gSponge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b8202e"/><stop offset="1" stop-color="#8a1321"/>
+            </linearGradient>
+            <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#eedfc8"/>
+            </linearGradient>
+            <linearGradient id="gShade" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="280" y2="0">
+              <stop offset="0" stop-color="#2a0508" stop-opacity=".38"/>
+              <stop offset=".16" stop-color="#2a0508" stop-opacity="0"/>
+              <stop offset=".3" stop-color="#fff" stop-opacity=".16"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".82" stop-color="#2a0508" stop-opacity="0"/>
+              <stop offset="1" stop-color="#2a0508" stop-opacity=".4"/>
+            </linearGradient>
+            <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece4e6"/>
+            </linearGradient>
+            <radialGradient id="gBerry" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#ff5a73"/><stop offset="1" stop-color="#b3112d"/>
+            </radialGradient>
+            <linearGradient id="gBottom" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a0508" stop-opacity="0"/><stop offset="1" stop-color="#2a0508" stop-opacity=".38"/>
+            </linearGradient>
+            <linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c99b5a"/><stop offset="1" stop-color="#9a6a30"/>
+            </linearGradient>
+            <filter id="fGrain" x="0" y="0" width="1" height="1">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+              <feColorMatrix id="fGrainM" values="0 0 0 0 .2  0 0 0 0 .01  0 0 0 0 .04  0 0 0 2.4 -1.05"/>
+            </filter>
+            <g id="cakeArt">
+              <!-- red velvet sponge layers -->
+              <rect id="cakeBase" x="80" y="322" width="200" height="18" rx="6" fill="url(#gSponge)"/>
+              <rect x="80" y="291" width="200" height="31" fill="url(#gSponge)"/>
+              <rect x="80" y="258" width="200" height="30" fill="url(#gSponge)"/>
+              <rect x="80" y="258" width="200" height="78" filter="url(#fGrain)"/>
+              <!-- crumb texture -->
+              <g class="cr-dark" fill="#6e0e19" opacity=".5">
+                <circle cx="96" cy="270" r="1.2"/><circle cx="118" cy="278" r="1"/><circle cx="141" cy="268" r="1.3"/>
+                <circle cx="165" cy="280" r="1"/><circle cx="188" cy="271" r="1.2"/><circle cx="212" cy="279" r="1"/>
+                <circle cx="236" cy="269" r="1.3"/><circle cx="259" cy="278" r="1"/><circle cx="104" cy="304" r="1.2"/>
+                <circle cx="128" cy="311" r="1"/><circle cx="152" cy="302" r="1.3"/><circle cx="176" cy="313" r="1"/>
+                <circle cx="199" cy="305" r="1.2"/><circle cx="223" cy="312" r="1"/><circle cx="247" cy="303" r="1.3"/>
+                <circle cx="270" cy="311" r="1"/><circle cx="110" cy="331" r="1"/><circle cx="150" cy="332" r="1.2"/>
+                <circle cx="190" cy="330" r="1"/><circle cx="230" cy="333" r="1.2"/><circle cx="262" cy="331" r="1"/>
+              </g>
+              <g class="cr-light" fill="#d2404f" opacity=".45">
+                <circle cx="106" cy="282" r="1"/><circle cx="150" cy="274" r="1.1"/><circle cx="196" cy="283" r="1"/>
+                <circle cx="244" cy="274" r="1.1"/><circle cx="120" cy="316" r="1"/><circle cx="170" cy="299" r="1.1"/>
+                <circle cx="214" cy="318" r="1"/><circle cx="256" cy="298" r="1.1"/><circle cx="130" cy="328" r="1"/>
+                <circle cx="210" cy="328" r="1"/>
+              </g>
+              <!-- cream cheese filling (slightly bulging) -->
+              <path d="M78 285 H282 V293 Q281 296 277 296 H83 Q79 296 78 293 Z" fill="url(#gCream)"/>
+              <path d="M78 316 H282 V324 Q281 327 277 327 H83 Q79 327 78 324 Z" fill="url(#gCream)"/>
+              <path d="M80 286 H280 M80 317 H280" stroke="#fff" stroke-width="1.2" opacity=".75"/>
+              <path d="M80 295.5 H280 M80 326.5 H280" stroke="#a89377" stroke-width="1.2" opacity=".6"/>
+              <!-- cream cheese frosting on top, with soft drips -->
+              <rect class="frost-shadow" x="80" y="262" width="200" height="9" fill="#3a060d" opacity=".4"/>
+              <rect x="79" y="251" width="202" height="13" fill="url(#gCream)"/>
+              <g fill="url(#gCream)">
+                <circle cx="90" cy="263" r="9"/><circle cx="109" cy="266" r="8"/><circle cx="127" cy="263" r="9"/>
+                <circle cx="148" cy="268" r="8.5"/><circle cx="168" cy="264" r="9"/><circle cx="188" cy="267" r="8"/>
+                <circle cx="207" cy="263" r="9"/><circle cx="227" cy="269" r="8.5"/><circle cx="247" cy="264" r="9"/>
+                <circle cx="268" cy="266" r="9"/>
+              </g>
+              <ellipse cx="180" cy="251" rx="101" ry="9.5" fill="url(#gCream)"/>
+              <path d="M96 250 Q120 255 150 250 M170 252 Q205 257 240 251 M120 247 Q150 243 180 247" fill="none" stroke="#e3d0b4" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+              <!-- piped rosettes along the back of the frosting -->
+              <g stroke="#dcc8a8" stroke-width="1" fill="url(#gCream)">
+                <circle cx="124" cy="247" r="6.5"/><circle cx="161" cy="246" r="6.5"/>
+                <circle cx="199" cy="246" r="6.5"/><circle cx="236" cy="247" r="6.5"/>
+              </g>
+              <g fill="none" stroke="#d6bf9b" stroke-width="1.1" stroke-linecap="round">
+                <path d="M121 247 a3 3 0 1 1 5 1 M158 246 a3 3 0 1 1 5 1 M196 246 a3 3 0 1 1 5 1 M233 247 a3 3 0 1 1 5 1"/>
+              </g>
+              <g fill="#fff" opacity=".8">
+                <circle cx="122.5" cy="244.5" r="1.3"/><circle cx="159.5" cy="243.5" r="1.3"/>
+                <circle cx="197.5" cy="243.5" r="1.3"/><circle cx="234.5" cy="244.5" r="1.3"/>
+              </g>
+              <!-- red velvet crumbs + raspberries on top -->
+              <g class="cr-top" fill="#a51a29">
+                <circle cx="102" cy="252" r="2.4"/><circle cx="109" cy="249" r="1.8"/><circle cx="256" cy="251" r="2.2"/>
+                <circle cx="263" cy="248" r="1.7"/><circle cx="145" cy="253" r="1.5"/><circle cx="215" cy="254" r="1.6"/>
+              </g>
+              <g>
+                <circle cx="89" cy="247" r="7" fill="url(#gBerry)"/><circle cx="87" cy="245" r="1.6" fill="#fff" opacity=".6"/>
+                <circle cx="271" cy="247" r="7" fill="url(#gBerry)"/><circle cx="269" cy="245" r="1.6" fill="#fff" opacity=".6"/>
+                <path class="berry-stem" d="M89 240 l-3 -3 M89 240 l3 -3 M271 240 l-3 -3 M271 240 l3 -3" stroke="#4f8a45" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <rect x="80" y="318" width="200" height="22" rx="6" fill="url(#gBottom)"/>
+              <g class="cr-dot" fill="#7a1220"><circle cx="96" cy="340" r="1.6"/><circle cx="140" cy="341" r="1.3"/><circle cx="186" cy="340.5" r="1.5"/><circle cx="232" cy="341" r="1.3"/><circle cx="268" cy="340" r="1.6"/></g>
+              <!-- shading for volume -->
+              <rect x="80" y="244" width="200" height="96" rx="6" fill="url(#gShade)" pointer-events="none"/>
+            </g>
+          </defs>
+
+          <!-- Cake scene -->
+          <g id="layer-cake">
+            <ellipse class="plate" fill="url(#gPlate)" cx="180" cy="344" rx="160" ry="24"/>
+            <ellipse class="plate-in" cx="180" cy="344" rx="132" ry="17"/>
+            <ellipse cx="180" cy="342" rx="108" ry="8" fill="#3a0a10" opacity=".22"/>
+            <g id="plate2" style="opacity:0">
+              <ellipse class="plate" fill="url(#gPlate)" cx="270" cy="420" rx="66" ry="14"/>
+            </g>
+            <g id="cakeMain" clip-path="url(#clipMain)"><use href="#cakeArt"/></g>
+            <g id="sliceMove"><g clip-path="url(#clipSlice)"><use href="#cakeArt"/></g></g>
+            <g id="sliceWedge" style="opacity:0"></g>
+            <g id="candles"></g>
+            <line id="cutGuide" class="cut-guide" x1="200" y1="232" x2="200" y2="346" hidden/>
+            <line id="cutScar" class="cut-scar" x1="200" y1="250" x2="200" y2="250"/>
+            <g id="knifeClip">
+            <g id="knife" transform="translate(200 172)" hidden>
+              <rect class="knife-hit" x="-42" y="-132" width="84" height="146"/>
+              <circle class="knife-ring" cx="0" cy="-70" r="34"/>
+              <g id="knifeArt">
+                <path class="knife-blade" d="M-7 -72 V-10 Q-7 -2 0 0 Q7 -2 7 -10 V-72 Z"/>
+                <rect class="knife-guard" x="-11" y="-76" width="22" height="6" rx="3"/>
+                <rect class="knife-handle" x="-8" y="-122" width="16" height="48" rx="7"/>
+              </g>
+            </g>
+            </g>
+          </g>
+
+          <!-- Feeding scene -->
+          <g id="layer-feed" hidden>
+            <g id="avatar"></g>
+            <ellipse class="plate" fill="url(#gPlate)" cx="180" cy="414" rx="104" ry="20"/>
+            <g id="hearts"></g>
+            <path id="feedArrow" class="hint-arrow" d="M180 300 L180 236 M170 248 L180 234 L190 248"/>
+            <g id="feedSlice">
+              <rect class="slice-hit" x="-60" y="-70" width="120" height="140"/>
+            </g>
+          </g>
+        </svg>
+        <svg id="topview" viewBox="0 0 360 480" role="img" aria-label="The cake seen from above" hidden></svg>
+        <button type="button" class="btn btn-alt view-toggle" id="btn-topview" hidden data-text="topViewBtn"></button>
+      </div>
+
+      <p class="bubble" id="bubble" aria-live="polite" hidden></p>
+
+      <div class="actions">
+        <div class="mic-meter" id="mic-meter" aria-hidden="true" hidden><i></i></div>
+        <div class="flavors" id="flavors" role="radiogroup" aria-labelledby="cake-hint" hidden>
+          <button type="button" class="flavor" role="radio" aria-checked="true" data-flavor="red"><i></i><span data-text="flavorRed"></span></button>
+          <button type="button" class="flavor" role="radio" aria-checked="false" data-flavor="cheese"><i></i><span data-text="flavorCheese"></span></button>
+          <button type="button" class="flavor" role="radio" aria-checked="false" data-flavor="blue"><i></i><span data-text="flavorBlue"></span></button>
+        </div>
+        <button type="button" class="btn" id="btn-flavor-ok" hidden data-text="flavorOk"></button>
+        <button type="button" class="btn" id="btn-blow" hidden data-text="blowBtn"></button>
+        <button type="button" class="btn btn-alt" id="btn-tapblow" hidden data-text="tapBlowBtn"></button>
+        <button type="button" class="btn" id="btn-cake-next" hidden data-text="cakeNext"></button>
+      </div>
+      <button type="button" class="btn btn-alt btn-skip" id="btn-already-cut" data-text="alreadyCut"></button>
+
+      <div class="overlay" id="wish" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
+        <div class="card wish-card">
+          <div class="star" aria-hidden="true">🌟</div>
+          <h3 id="wish-title" data-text="wishTitle"></h3>
+          <p data-text="wishBody"></p>
+          <button type="button" class="btn" id="wish-ok" data-text="wishBtn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIRTHDAY MESSAGE -->
+    <section class="screen screen-message" id="screen-message" aria-label="Birthday message" hidden>
+      <h2 id="msg-title"></h2>
+      <div class="msg-body" id="msg-body"></div>
+      <p class="msg-sign" id="msg-sign"></p>
+      <button type="button" class="btn" id="btn-msg-next" data-text="messageNext"></button>
+    </section>
+
+    <!-- 4. VIDEOS -->
+    <section class="screen screen-videos" id="screen-videos" aria-label="Gifts" hidden>
+      <h2 data-text="videosTitle"></h2>
+      <p class="sub" data-text="videosSub"></p>
+      <p class="progress" id="video-progress" aria-live="polite"></p>
+      <div class="video-grid" id="video-grid"></div>
+      <button type="button" class="btn" id="btn-videos-next" data-text="letterTitle"></button>
+
+      <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-title" hidden>
+        <div class="modal-box">
+          <button type="button" class="modal-close" id="video-close" data-aria="closeLabel">✕</button>
+          <h3 id="video-title"></h3>
+          <div class="video-wrap" id="video-wrap"></div>
+          <p class="video-missing" id="video-missing" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LETTER -->
+    <section class="screen screen-letter" id="screen-letter" aria-label="Letter" hidden>
+      <h2 data-text="letterTitle"></h2>
+      <p class="sub" data-text="letterHint"></p>
+      <button type="button" class="envelope" id="envelope" aria-expanded="false" data-aria="letterOpenAria">
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-heart" aria-hidden="true">💗</span>
+      </button>
+      <button type="button" class="btn" id="btn-letter-next" data-text="letterNext"></button>
+
+      <div class="paper" id="letter-paper" role="dialog" aria-modal="true" aria-label="Letter" tabindex="-1" aria-hidden="true">
+        <div class="paper-scroll">
+          <div class="paper-text">
+            <h3 id="letter-title"></h3>
+            <div class="letter-body" id="letter-body"></div>
+            <p class="letter-sign" id="letter-sign"></p>
+          </div>
+        </div>
+        <div class="page-nav" id="letter-nav" hidden>
+          <button type="button" class="btn btn-alt page-btn" id="letter-prev" aria-label="Previous page">‹</button>
+          <span id="letter-count" aria-live="polite"></span>
+          <button type="button" class="btn btn-alt page-btn" id="letter-nextpage" aria-label="Next page">›</button>
+        </div>
+        <button type="button" class="btn btn-alt" id="letter-fold" data-text="letterFold"></button>
+      </div>
+    </section>
+
+    <!-- 6. EXTRAS (each block is an independent module: delete its <div> and <script> to remove it) -->
+    <section class="screen screen-extras" id="screen-extras" aria-label="Extras" hidden>
+      <h2 data-text="extrasTitle"></h2>
+      <p class="sub" data-text="extrasSub"></p>
+      <div id="extra-countdown"></div>
+      <div id="extra-player"></div>
+      <div id="extra-gift"></div>
+      <div id="extra-wish"></div>
+    </section>
+
+  </main>
+
+  <!-- Wish popup (emailed to me). Lives outside the screens so it can open from the cake or the Extras. -->
+  <div class="overlay" id="wishmail" role="dialog" aria-modal="true" aria-labelledby="wishmail-title" hidden>
+    <div class="card wish-card wishmail-card">
+      <div class="star" aria-hidden="true">💌</div>
+      <h3 id="wishmail-title" data-text="wishMailTitle"></h3>
+      <p data-text="wishMailBody"></p>
+      <form id="wishmail-form">
+        <textarea id="wishmail-text" rows="4" maxlength="600" required data-placeholder="wishMailPlaceholder" data-aria="wishMailTitle"></textarea>
+        <button type="submit" class="btn" id="wishmail-send" data-text="wishMailSend"></button>
+        <button type="button" class="btn btn-alt" id="wishmail-skip" data-text="wishMailSkip" hidden></button>
+      </form>
+      <p class="form-msg" id="wishmail-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Sections" hidden></nav>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/texts-data.js" defer></script>
+  <script src="js/util.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/screens.js" defer></script>
+  <script src="js/confetti.js" defer></script>
+  <script src="js/flavors.js" defer></script>
+  <script src="js/cake.js" defer></script>
+  <script src="js/topview.js" defer></script>
+  <script src="js/slice.js" defer></script>
+  <script src="js/dancer.js" defer></script>
+  <script src="js/cutting.js" defer></script>
+  <script src="js/wishmail.js" defer></script>
+  <script src="js/feeding.js" defer></script>
+  <script src="js/message.js" defer></script>
+  <script src="js/videos.js" defer></script>
+  <script src="js/letter.js" defer></script>
+  <script src="js/extras/countdown.js" defer></script>
+  <script src="js/extras/player.js" defer></script>
+  <script src="js/extras/giftbox.js" defer></script>
+  <script src="js/extras/wishform.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

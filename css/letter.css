@@ -1,0 +1,86 @@
+/* Envelope + letter paper */
+.screen-letter { gap: 16px; justify-content: center; }
+.envelope {
+  position: relative;
+  width: min(80vw, 300px);
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 800px;
+  touch-action: manipulation;
+  animation: bob 2.4s ease-in-out infinite;
+  margin: 18px 0 10px;
+}
+.envelope.open { animation: none; }
+.envelope span { position: absolute; display: block; }
+.env-back { inset: 0; background: #ffb3c7; border-radius: 10px; box-shadow: var(--shadow); }
+.env-paper { left: 8%; right: 8%; top: 6%; bottom: 6%; background: #fffdf8; border-radius: 6px; transition: transform .7s ease .25s; }
+.env-front {
+  inset: 0;
+  background: #ff9bb7;
+  border-radius: 10px;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  left: 0; right: 0; top: 0; height: 56%;
+  background: #ffa9c1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform .6s ease, background .3s ease;
+  border-radius: 10px 10px 0 0;
+}
+.env-heart { left: 50%; top: 44%; transform: translate(-50%, -50%); font-size: 1.7rem; transition: opacity .3s ease; }
+.envelope.open .env-flap { transform: rotateX(180deg); background: #ff8fab; }
+.envelope.open .env-paper { transform: translateY(-34%); }
+.envelope.open .env-heart { opacity: 0; }
+
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: calc(var(--safe-top) + 14px) calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 14px);
+  background: rgba(255, 233, 240, .96);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s;
+}
+.paper.show { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.paper:focus { outline: none; }
+.paper-scroll {
+  position: relative;
+  flex: 0 0 auto;
+  /* as big as the template ratio allows, but never wider than the screen and never taller than the space above the buttons */
+  width: min(100%, calc((100vh - 235px) * 465 / 659));
+  width: min(100%, calc((100dvh - 235px) * 465 / 659));
+  aspect-ratio: 465 / 659;      /* assets/images/template.jpg */
+  background: url("../assets/images/template.jpg") center / 100% 100% no-repeat #ffeeee;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+/* the text scrolls inside the template's border and hearts */
+.paper-text {
+  position: absolute;
+  inset: 11% 9% 8% 9%;
+  overflow: hidden;            /* no scrolling: long letters continue on the next page */
+  padding: 4px 6px 14px;   /* extra bottom room so the last line is never clipped */
+}
+.paper-scroll h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--pink-dd); }
+.letter-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 1rem; line-height: 1.6; }
+.letter-body p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.letter-img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.letter-sign { margin-top: 22px; font-weight: 800; font-size: 1.15rem; color: var(--pink-dd); }
+
+/* page turning */
+.paper-scroll { touch-action: pan-y; }
+.page-nav { display: flex; align-items: center; justify-content: center; gap: 18px; flex: 0 0 auto; }
+.page-nav[hidden] { display: none; }
+.page-btn { min-width: 48px; min-height: 44px; padding: 4px 16px; font-size: 1.5rem; line-height: 1; }
+.page-btn:disabled { opacity: .35; }
+#letter-count { min-width: 56px; text-align: center; font-weight: 800; color: var(--pink-dd); }
